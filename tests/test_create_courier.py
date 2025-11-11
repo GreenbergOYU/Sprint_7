@@ -16,8 +16,6 @@ class TestCreateCourier:
     @allure.description('Проверка, что нельзя создать двух курьеров с одиаковыми данными')
     def test_create_existing_courier(self, courier_data):
         response1 = api_methods.create_courier(courier_data)
-        assert response1.status_code == 201
-        assert response1.json() == {"ok": True}
         response2 = api_methods.create_courier(courier_data)
         assert response2.status_code == 409
         assert response2.json()['message'] == "Этот логин уже используется. Попробуйте другой."

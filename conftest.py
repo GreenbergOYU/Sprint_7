@@ -11,12 +11,6 @@ def courier_data():
 
 @pytest.fixture
 def courier_login_data():
-    courier_data = helpers.generate_courier_data()
-    api_methods.create_courier(courier_data)
-    courier_login_data = {
-        'login': courier_data['login'],
-        'password': courier_data['password']
-        }
-
+    courier_login_data = helpers.generate_courier_data(create_courier=True)
     yield courier_login_data
-    helpers.delete_courier(courier_data)    
+    helpers.delete_courier(courier_login_data)
